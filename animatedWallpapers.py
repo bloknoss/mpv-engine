@@ -4,17 +4,17 @@ import sys
 import subprocess
 import os
 
-
 VIDEOS_FOLDER = "/home/bleakness/Wallpapers/videos/"
 INDEX_FILE = VIDEOS_FOLDER + "index"
-
 
 def isMPVRunning():
     run = subprocess.run(
         "ps aux | awk '{print $11'} | grep 'mpvpaper'", shell=True, text=False
     )
+
     if run.returncode == 0:
         return True
+
     return False
 
 
@@ -38,6 +38,7 @@ def play_video(VIDEO_NAME):
     displayNotification(
         "MPV Engine", f"Wallpaper {VIDEO_NAME.split('.')[:-1]} now playing"
     )
+
     os.system(set_wallpaper_command)
     #os.system(f"wal -n -i {IMAGE_PATH}")
     os.system(f"wpg -ns {IMAGE_PATH}")
