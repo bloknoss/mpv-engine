@@ -30,5 +30,4 @@ if __name__ == "__main__":
     elif SELECTED_INSTRUCTION == "p" or SELECTED_INSTRUCTION == "backwards":
         TOGGLE_STATE_COMMAND = "echo 'cycle pause' | socat - /tmp/mpv-socket"
         os.system(TOGGLE_STATE_COMMAND)
-
     play_video(selected_video(int(read_index())))

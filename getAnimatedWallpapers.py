@@ -5,7 +5,9 @@ from notificationService import displayNotification
 import shutil
 import string
 import subprocess
+import re
 from dotenv import load_dotenv
+from videoConverter import convertVideo
 from animatedWallpapers import (
     get_files,
     append_index,
@@ -16,11 +18,12 @@ from animatedWallpapers import (
 
 load_dotenv()
 
+
 STEAM_USER = os.getenv("STEAM_USER")
 WALLPAPER_ENGINE = os.getenv("WALLPAPER_ENGINE_ID")
-VIDEOS_FOLDER = "/home/alvaro/wallpapers/videos/"
+VIDEOS_FOLDER = "/home/bleakness/Wallpapers/videos/"
 
-steam_link = subprocess.check_output("wl-paste", shell=True).decode()
+steam_link = input("[*] Workshop URL:\n")
 
 
 def isUrlValid(url):
@@ -33,7 +36,7 @@ def getItemId(url):
 
 
 def getVideoPath(
-    ITEM_ID, path="/home/alvaro/wallpapers/steamcmd/steamapps/workshop/content/"
+    ITEM_ID, path="/home/bleakness/Wallpapers/steamcmd/steamapps/workshop/content/"
 ):
     return path + f"{WALLPAPER_ENGINE}/{ITEM_ID}"
 
@@ -58,18 +61,24 @@ def moveVideo(path, wallpaper_name):
     file = [
         file
         for file in os.listdir(root)
-        if file.endswith(".mp4") or file.endswith(".mpv")
+        if file.lower().endswith(".mp4") or file.lower().endswith(".mpv")
     ][0]
     video_extension = "." + file.split(".")[-1]
-
+    final_path = VIDEOS_FOLDER + f"{wallpaper_name + video_extension}"
     shutil.move(root + file, VIDEOS_FOLDER + f"{wallpaper_name + video_extension}")
+    convertVideo(final_path, VIDEOS_FOLDER + f"thumbnails/{wallpaper_name + ".png"}", "00:00:03")
 
-    if os.path.exists("/home/alvaro/wallpapers/steamcmd/steamapps/workshop/content/"):
-        shutil.rmtree("/home/alvaro/wallpapers/steamcmd/steamapps/workshop/content/")
+    if os.path.exists(
+        "/home/bleakness/Wallpapers/steamcmd/steamapps/workshop/content/"
+    ):
+        shutil.rmtree("/home/bleakness/Wallpapers/steamcmd/steamapps/workshop/content/")
 
 
-def downloadVideo(ITEM_ID, path="/home/alvaro/wallpapers/steamcmd/"):
-    displayNotification("MPV Engine - Download", f"Starting Steam Workshop item download with id {ITEM_ID}")
+def downloadVideo(ITEM_ID, path="/home/bleakness/Wallpapers/steamcmd/"):
+    displayNotification(
+        "MPV Engine - Download",
+        f"Starting Steam Workshop item download with id {ITEM_ID}",
+    )
     download_steam_command = f'steamcmd +force_install_dir "{path}" +login {STEAM_USER} +workshop_download_item {WALLPAPER_ENGINE} {ITEM_ID} +quit'
     os.system(download_steam_command)
 
@@ -78,9 +87,9 @@ def run(ITEM_ID):
     if isUrlValid(steam_link):
         downloadVideo(ITEM_ID)
         displayNotification("MPV Engine - Download", "The video has been downloaded.")
-
+        regex = re.compile('[^a-zA-Z]')
         video_path = getVideoPath(ITEM_ID)
-        video_name = getVideoName(ITEM_ID)
+        video_name = regex.sub('', getVideoName(ITEM_ID))
         moveVideo(video_path, video_name)
 
         # Play just downloaded video
