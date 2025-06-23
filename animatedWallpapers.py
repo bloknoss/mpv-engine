@@ -17,7 +17,6 @@ def isMPVRunning():
 
     return False
 
-
 def play_video(VIDEO_NAME):
     set_wallpaper_command = ""
     IMAGE_PATH = (
