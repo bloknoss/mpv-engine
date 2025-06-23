@@ -1,4 +1,4 @@
-# MPV Wallpapers
+# MPV Engine
 
 This repository contains multiple python scripts made to automatically download wallpapers from the Wallpaper Engine Workshop and use them with [MPVPaper](https://github.com/GhostNaN/mpvpaper).  
  For this to work you'll need to have purchased [Wallpaper Engine](https://store.steampowered.com/app/431960/Wallpaper_Engine/) and have [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD) installed.
