@@ -47,7 +47,7 @@ def play_video(VIDEO_NAME):
     # os.system(set_wallpaper)
     # os.system(trigger_change)
     # os.system(f"ln -sf \"{IMAGE_PATH}\" \"$HOME/.config/rofi/.current_wallpaper\"")
-    # os.system(f"pywalfox update")
+    os.system(f"pywalfox update")
 
 
 def append_index(index):
