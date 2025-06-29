@@ -1,6 +1,9 @@
 ## Brainstorming
 Okay so the process should be the following:
 
+Standardize pathing by getting automatically the user name.  
+ 
+
 Info that should be added in the .env file: 
 
 USER  
