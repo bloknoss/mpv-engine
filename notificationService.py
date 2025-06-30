@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 import os
 
-WALLPAPER_ENGINE_ICON = "$HOME/development/mpv-engine/images/wallpaper_engine_logo.png"
+WALLPAPER_ENGINE_ICON = "$HOME/development/mpv-engine/assets/wallpaper_engine_logo.png"
 
 
 def displayNotification(title, body):
