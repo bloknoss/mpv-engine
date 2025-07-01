@@ -14,30 +14,43 @@ def main():
     
     # Argument parser
     parser = argparse.ArgumentParser(description="Steam Workshop Video Downloader")
-
-    parser.add_argument(
-        "-p", "--play",
-        action="store_true",
-        help="Play the video after downloading"
-    )
+    player_group = parser.add_mutually_exclusive_group()
 
     parser.add_argument(
         "-u", "--url",
         help="Video URL"
+    )
+    
+    player_group.add_argument(
+        "-p", "--play",
+        action="store_true",
+        help="plays the last selected video"
+    )
+    
+    player_group.add_argument(
+        "-b", "--backward",
+        action="store_true",
+        help="plays the previous video in the list"
+    )
+
+    player_group.add_argument(
+        "-f", "--forward",
+        action="store_true",
+        help="plays the next video in the list"
     )
 
 
     # Parsed Arguments
     args = parser.parse_args()
 
-    if args.play:
-        print("flagged")
+    # Args checking  
+    if args.url:
+        downloader = Downloader(engine_directory=engine_directory, steam_user=steam_user, url=args.url, max_video_duration=max_video_duration)
+        downloader.download_video()
+        downloader.get_video().extract_frame()
+
+    # Clear the terminal
+    print(chr(27) + "[2J")
         
-    # 
-    if False:
-        test = Downloader(engine_directory=engine_directory, steam_user=steam_user, url=args.url, max_video_duration=max_video_duration)
-        test.download_video()
-        test.get_video().extract_frame()
-    
 if __name__ == '__main__':
     main()
