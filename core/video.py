@@ -19,5 +19,5 @@ class Video:
         output_path = os.path.join(self.engine_directory, "images", ".thumbnails", f"{self.name}.png")
 
         subprocess.run(
-            ["ffmpeg", "-ss", start_time, "-i", self.abspath, "-frames:v", "1", output_path]
+            ["ffmpeg", "-ss", start_time, "-i", self.abspath, "-y", "-frames:v", "1", output_path]
         )
