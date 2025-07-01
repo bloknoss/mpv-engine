@@ -16,4 +16,7 @@ class Downloader:
     
     def download_video(self):
         self.downloader.download_video()
+
+    def get_video():
+        self.downloader.get_video()
     

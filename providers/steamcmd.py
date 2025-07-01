@@ -1,5 +1,6 @@
 from urllib.parse import parse_qs, urlparse
 from bs4 import BeautifulSoup
+from core.video import Video
 import subprocess
 import requests 
 import shutil
@@ -73,3 +74,6 @@ class SteamCMD:
 
         # Delete the SteamCMD folder
         shutil.rmtree(steamcmd_path)
+    
+    def get_video(self):
+        return Video(os.path.join(self.output_directory, "videos", f'{self.video_name}.mp4)'))
