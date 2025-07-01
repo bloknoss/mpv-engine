@@ -1,12 +1,14 @@
+from core.video import Video
 import subprocess
 import os
 
 class YtDlp:
-    def __init__(self, url, output_directory="/home/$USER/.wallpapers"):
+    def __init__(self, url, engine_directory, max_video_duration):
         self.url = url
         self.video_name = self.get_video_name()
-        self.output_directory = os.path.expandvars(output_directory)
-        self.dest_path = os.path.join(self.output_directory, "videos", f'{self.video_name}.mp4')
+        self.engine_directory = engine_directory
+        self.max_video_duration = max_video_duration
+        self.dest_path = os.path.join(self.engine_directory, "videos", f'{self.video_name}.mp4')
     
     def get_video_name(self):
         return subprocess.run(
@@ -15,7 +17,7 @@ class YtDlp:
         ).stdout.strip()
  
     
-    def download_video(self, timestamp = "0:00", time_delay = "5", length = "30"):
+    def download_video(self, timestamp = "0:00", time_delay = "5"):
         result = subprocess.run(
             ["yt-dlp", "--youtube-skip-dash-manifest", "-g", self.url],
             capture_output=True, text=True, check=True
@@ -36,11 +38,11 @@ class YtDlp:
             "-map", "1:a",
             "-c:v", "libx264",
             "-c:a", "aac",
-            "-t", length,
+            "-t", self.max_video_duration,
             self.dest_path
         ]
 
         subprocess.run(ffmpeg_cmd, check=True) 
         
     def get_video(self):
-        return Video(self.dest_path)
+        return Video(engine_directory=self.engine_directory, abspath=self.dest_path)
