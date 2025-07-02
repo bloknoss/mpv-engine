@@ -3,9 +3,21 @@ from dotenv import load_dotenv
 from core.setup import Setup
 import subprocess
 import argparse
+import json
 import os
 
 load_dotenv()
+
+def test():
+    json_data = None
+    
+    with open("scripts.json", "r") as file:
+        json_data = json.load(file)
+        
+    
+    
+    
+    
 
 def main():
     # ENV Variables
@@ -65,4 +77,4 @@ def main():
     #os.system('cls' if os.name == 'nt' else 'clear')
          
 if __name__ == '__main__':
-    main()
+    test()

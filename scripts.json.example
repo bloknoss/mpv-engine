@@ -1,0 +1,22 @@
+[
+    {
+        "name": "Run WPG",
+        "description": "refreshes colorschemes systemwide through pywal",
+        "command": "wpg -ns ${image_path}"
+    },
+    {
+        "name": "Run pywalfox",
+        "description": "refreshes Firefox colorscheme with pywal's",
+        "command": "pywalfox update"
+    },
+    {
+        "name": "Refresh SwayNC",
+        "description": "refreshes SwayNC colorscheme with pywal's",
+        "command": "swaync-client -rs"
+    },
+    {
+        "name": "Refresh Discord",
+        "description": "refreshes discord theme",
+        "command": "nvim -c \":w! /home/bleakness/.config/Vencord/themes/pywall.css\" -c \":q\""
+    }
+]
