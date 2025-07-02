@@ -1,5 +1,6 @@
 from core.downloader import Downloader
 from dotenv import load_dotenv
+from core.setup import Setup
 import subprocess
 import argparse
 import os
@@ -9,8 +10,11 @@ load_dotenv()
 def main():
     # ENV Variables
     steam_user = os.getenv("STEAM_USER")
-    engine_directory = os.getenv("ENGINE_DIRECTORY")
+    engine_directory = os.path.expandvars(os.getenv("ENGINE_DIRECTORY"))
     max_video_duration = os.getenv("MAX_VIDEO_DURATION")
+    
+    setup = Setup(engine_directory=engine_directory)
+    paths = setup.paths
     
     # Argument parser
     parser = argparse.ArgumentParser(description="Steam Workshop Video Downloader")
@@ -24,25 +28,33 @@ def main():
     player_group.add_argument(
         "-p", "--play",
         action="store_true",
-        help="plays the last selected video"
+        help="toggle play or pause"
     )
-    
+
     player_group.add_argument(
         "-b", "--backward",
         action="store_true",
-        help="plays the previous video in the list"
+        help="play the previous video"
     )
 
     player_group.add_argument(
         "-f", "--forward",
         action="store_true",
-        help="plays the next video in the list"
+        help="play the next video"
     )
-
-
+    
     # Parsed Arguments
     args = parser.parse_args()
 
+    # Setting up the directory structure for MPV Engine
+    if not setup.check_setup():
+        try:
+            print("[!] Directory structure could not be found, creating structure.")
+            setup.create_directory_structure()
+        except Exception as ex:
+            print(f"[!] There was an error during the setup, dumping error trace:\n{ex}")
+            exit()
+    
     # Args checking  
     if args.url:
         downloader = Downloader(engine_directory=engine_directory, steam_user=steam_user, url=args.url, max_video_duration=max_video_duration)
@@ -50,7 +62,7 @@ def main():
         downloader.get_video().extract_frame()
 
     # Clear the terminal
-    print(chr(27) + "[2J")
-        
+    #os.system('cls' if os.name == 'nt' else 'clear')
+         
 if __name__ == '__main__':
     main()

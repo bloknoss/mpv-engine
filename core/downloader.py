@@ -21,7 +21,9 @@ class Downloader:
             raise Exception("Invalid video provider, currently compatible with Youtube and SteamCMD (Wallpaper Engine Workshop) ")
     
     def download_video(self):
+        print("[*] Starting the video download process.")
         self.downloader.download_video()
+        print("[*] The video has been successfully downloaded.")
 
     def get_video(self):
         return self.downloader.get_video()

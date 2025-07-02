@@ -42,7 +42,7 @@ class YtDlp:
             self.dest_path
         ]
 
-        subprocess.run(ffmpeg_cmd, check=True) 
+        subprocess.run(ffmpeg_cmd, capture_output=True, check=True) 
         
     def get_video(self):
         return Video(engine_directory=self.engine_directory, abspath=self.dest_path)
