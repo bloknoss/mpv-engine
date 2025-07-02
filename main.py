@@ -14,16 +14,16 @@ def test():
     with open("scripts.json", "r") as file:
         json_data = json.load(file)
         
-    
-    
-    
-    
 
 def main():
     # ENV Variables
     steam_user = os.getenv("STEAM_USER")
     engine_directory = os.path.expandvars(os.getenv("ENGINE_DIRECTORY"))
     max_video_duration = os.getenv("MAX_VIDEO_DURATION")
+    
+    commands_json = None
+    with open("scripts.json", "r") as file:
+        commands_json = json.load(file)
     
     setup = Setup(engine_directory=engine_directory)
     paths = setup.paths
@@ -69,12 +69,17 @@ def main():
     
     # Args checking  
     if args.url:
-        downloader = Downloader(engine_directory=engine_directory, steam_user=steam_user, url=args.url, max_video_duration=max_video_duration)
+        downloader = Downloader(engine_directory=engine_directory, commands=commands_json,steam_user=steam_user, url=args.url, max_video_duration=max_video_duration)
         downloader.download_video()
-        downloader.get_video().extract_frame()
+        video = downloader.get_video()
+        
+        video.extract_frame()
+        
+        video.play_video()
+        
 
     # Clear the terminal
     #os.system('cls' if os.name == 'nt' else 'clear')
          
 if __name__ == '__main__':
-    test()
+    main()
