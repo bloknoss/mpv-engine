@@ -1,6 +1,7 @@
 from core.downloader import Downloader
 from dotenv import load_dotenv
 from core.setup import Setup
+from core.player import Player
 import subprocess
 import argparse
 import json
@@ -66,16 +67,21 @@ def main():
         except Exception as ex:
             print(f"[!] There was an error during the setup, dumping error trace:\n{ex}")
             exit()
-    
+            
+
     # Args checking  
     if args.url:
-        downloader = Downloader(engine_directory=engine_directory, commands=commands_json,steam_user=steam_user, url=args.url, max_video_duration=max_video_duration)
+        downloader = Downloader(paths=paths, commands=commands_json,steam_user=steam_user, url=args.url, max_video_duration=max_video_duration)
         downloader.download_video()
         video = downloader.get_video()
-        
         video.extract_frame()
-        
-        video.play_video()
+
+    
+    if args.play:
+        if video == None:
+            ""
+            
+        Player.play_video(video)
         
 
     # Clear the terminal

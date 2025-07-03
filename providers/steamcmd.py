@@ -10,11 +10,12 @@ import os
 class SteamCMD:
     app_id = "431960"
 
-    def __init__(self, url, steam_user, commands,engine_directory="/home/$USER/.wallpapers"):
+    def __init__(self, url, steam_user, commands, paths):
         self.url = url
         self.commands = commands
+        self.paths = paths
         self.steam_user = steam_user
-        self.engine_directory = engine_directory
+        self.engine_directory = paths["root"]
         
         self.video_id = self.get_video_id()
         self.video_name = self.get_video_name()
@@ -80,4 +81,4 @@ class SteamCMD:
         shutil.rmtree(steamcmd_path)
     
     def get_video(self):
-        return Video(engine_directory=self.engine_directory, commands=self.commands ,abspath=os.path.join(self.engine_directory, "videos", f'{self.video_name}.mp4'))
+        return Video(paths=self.paths, commands=self.commands ,abspath=os.path.join(self.engine_directory, "videos", f'{self.video_name}.mp4'))

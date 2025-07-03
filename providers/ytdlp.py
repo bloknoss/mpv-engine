@@ -3,13 +3,14 @@ import subprocess
 import os
 
 class YtDlp:
-    def __init__(self, url, engine_directory, commands, max_video_duration):
+    def __init__(self, url, paths, commands, max_video_duration):
         self.url = url
+        self.paths = paths
         self.commands = commands
         self.video_name = self.get_video_name()
-        self.engine_directory = engine_directory
+        self.engine_directory = paths["root"]
         self.max_video_duration = max_video_duration
-        self.dest_path = os.path.join(self.engine_directory, "videos", f'{self.video_name}.mp4')
+        self.dest_path = os.path.join(self.paths["videos"], f'{self.video_name}.mp4')
     
     def get_video_name(self):
         return subprocess.run(
@@ -46,4 +47,4 @@ class YtDlp:
         subprocess.run(ffmpeg_cmd, capture_output=True, check=True) 
         
     def get_video(self):
-        return Video(engine_directory=self.engine_directory, commands=self.commands, abspath=self.dest_path)
+        return Video(paths=self.paths, commands=self.commands, abspath=self.dest_path)
