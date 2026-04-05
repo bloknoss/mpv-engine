@@ -2,6 +2,7 @@ from core.downloader import Downloader
 from dotenv import load_dotenv
 from core.setup import Setup
 from core.player import Player
+from core.video import Video
 import subprocess
 import argparse
 import json
@@ -10,10 +11,14 @@ import os
 load_dotenv()
 
 def test():
-    json_data = None
+    engine_directory = os.path.expandvars(os.getenv("ENGINE_DIRECTORY"))
+    setup = Setup(engine_directory=engine_directory)
+    paths = setup.paths
     
-    with open("scripts.json", "r") as file:
-        json_data = json.load(file)
+    commands_json = None
+    with open(os.path.join(os.path.dirname(os.path.realpath(__file__)), "scripts.json"), "r") as file:
+        commands_json = json.load(file)
+
         
 
 def main():
@@ -21,9 +26,10 @@ def main():
     steam_user = os.getenv("STEAM_USER")
     engine_directory = os.path.expandvars(os.getenv("ENGINE_DIRECTORY"))
     max_video_duration = os.getenv("MAX_VIDEO_DURATION")
+    video = None
     
     commands_json = None
-    with open("scripts.json", "r") as file:
+    with open(os.path.join(os.path.dirname(os.path.realpath(__file__)) ,"scripts.json"), "r") as file:
         commands_json = json.load(file)
     
     setup = Setup(engine_directory=engine_directory)
@@ -68,6 +74,7 @@ def main():
             print(f"[!] There was an error during the setup, dumping error trace:\n{ex}")
             exit()
             
+    index = Setup.get_current_video_index(paths=paths)
 
     # Args checking  
     if args.url:
@@ -76,13 +83,34 @@ def main():
         video = downloader.get_video()
         video.extract_frame()
 
+    videos = Video.get_videos(paths=paths, commands=commands_json)
     
     if args.play:
+
         if video == None:
-            ""
+            video = videos[index]
+
+        if video != None:
+            Player.play_video(video)
+
+        if Player.is_currently_playing() and not args.url:
+            Player.toggle_pause()            
+
+    if args.backward:
+        index = setup.append_index(paths=paths, max_value=len(videos), instruction="decrease")
+        video = videos[index]
+        if video != None:
+            Player.play_video(video)
             
-        Player.play_video(video)
         
+        
+        
+    if args.forward:
+        index = setup.append_index(paths=paths, max_value=len(videos), instruction="increase")
+        
+        video = videos[index]
+        if video != None:
+            Player.play_video(video)
 
     # Clear the terminal
     #os.system('cls' if os.name == 'nt' else 'clear')

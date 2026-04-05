@@ -7,8 +7,10 @@ class Player:
     @staticmethod 
     def play_video(video):
         if Player.is_currently_playing():
+            print("playing")
             set_wallpaper_command = f"echo 'loadfile \"{video.abspath}\"' | socat - /tmp/mpv-socket"
         else:
+            print("false")
             set_wallpaper_command = f'mpvpaper -o "no-audio --loop-playlist input-ipc-server=/tmp/mpv-socket" "*" "{video.abspath}"'
 
         subprocess.Popen(set_wallpaper_command, 
@@ -37,15 +39,12 @@ class Player:
 
     @staticmethod
     def toggle_pause():
-        subprocess.run(
-            "echo 'cycle pause' | socat - /tmp/mpv-socket",
-            check=True
-        )        
+        os.system("echo 'cycle pause' | socat - /tmp/mpv-socket")        
         
     @staticmethod
-    def is_currently_playing():
-        return subprocess.run(
-            "ps aux | awk '{print $11'} | grep 'mpvpaper'", shell=True, text=False,capture_output=True
-        ).returncode == 0
+    def is_currently_playing() -> bool:
+        cmd = r"ps aux | awk '{print $11}' | grep -q '^mpvpaper$'"
+        return subprocess.run(cmd, shell=True).returncode == 0
+
 
     

@@ -27,3 +27,24 @@ class Video:
             ["ffmpeg", "-ss", start_time, "-i", self.abspath, "-y", "-frames:v", "1", output_path],
             stderr=subprocess.DEVNULL
         )
+        
+    @staticmethod
+    def get_current_video_index(paths):
+        
+        index = 0
+        with open(paths["index_file"]) as index_file:
+            index = index_file.read()
+        return int(index)
+    
+    @staticmethod
+    def get_videos(commands, paths):
+        videos_path = (paths["videos"])
+
+        videos = os.listdir(videos_path)
+
+        return [Video(paths=paths ,abspath=os.path.join(videos_path, video), commands=commands) for video in videos if video.endswith(".mp4")] 
+
+    @staticmethod
+    def video_by_index(videos, index):
+        return Video()
+    
